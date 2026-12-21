@@ -75,7 +75,15 @@ export function GiftExperience({ recipient, preview }: { recipient: Recipient; p
     <header className="absolute inset-x-0 top-0 z-20 flex items-center justify-between px-6 py-6 sm:px-10 sm:py-8">
       <a className="font-display text-[11px] tracking-[0.32em] text-[#e7c98b] sm:text-xs" href="#home">W · I · T</a>
       <div className="flex items-center gap-4">
-        <button onClick={() => void toggleSound()} className="rounded-full border border-[#e7c98b]/25 px-3 py-2 text-[10px] tracking-[0.16em] text-[#f6f0e5]/70 transition hover:border-[#e7c98b]/70 hover:text-[#f6f0e5]" aria-pressed={soundOn} aria-label={soundOn ? "Turn music off" : "Turn music on"}>{soundOn ? "Photo 1" : "Photo 2"}</button>
+        <button onClick={() => void toggleSound()} className="rounded-full border border-[#e7c98b]/25 p-2.5 text-[#f6f0e5]/70 transition hover:border-[#e7c98b]/70 hover:text-[#f6f0e5]" aria-pressed={soundOn} aria-label={soundOn ? "Turn music off" : "Turn music on"}>
+          {soundOn ? <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" viewBox="0 0 16 16" aria-hidden="true" focusable="false">
+            <path d="M11.536 14.01A8.47 8.47 0 0 0 14.026 8a8.47 8.47 0 0 0-2.49-6.01l-.708.707A7.48 7.48 0 0 1 13.025 8c0 2.071-.84 3.946-2.197 5.303z" />
+            <path d="M10.121 12.596A6.48 6.48 0 0 0 12.025 8a6.48 6.48 0 0 0-1.904-4.596l-.707.707A5.48 5.48 0 0 1 11.025 8a5.48 5.48 0 0 1-1.61 3.89z" />
+            <path d="M8.707 11.182A4.5 4.5 0 0 0 10.025 8a4.5 4.5 0 0 0-1.318-3.182L8 5.525A3.5 3.5 0 0 1 9.025 8 3.5 3.5 0 0 1 8 10.475zM6.717 3.55A.5.5 0 0 1 7 4v8a.5.5 0 0 1-.812.39L3.825 10.5H1.5A.5.5 0 0 1 1 10V6a.5.5 0 0 1 .5-.5h2.325l2.363-1.89a.5.5 0 0 1 .529-.06" />
+          </svg> : <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" viewBox="0 0 16 16" aria-hidden="true" focusable="false">
+            <path d="M6.717 3.55A.5.5 0 0 1 7 4v8a.5.5 0 0 1-.812.39L3.825 10.5H1.5A.5.5 0 0 1 1 10V6a.5.5 0 0 1 .5-.5h2.325l2.363-1.89a.5.5 0 0 1 .529-.06m7.137 2.096a.5.5 0 0 1 0 .708L12.207 8l1.647 1.646a.5.5 0 0 1-.708.708L11.5 8.707l-1.646 1.647a.5.5 0 0 1-.708-.708L10.793 8 9.146 6.354a.5.5 0 1 1 .708-.708L11.5 7.293l1.646-1.647a.5.5 0 0 1 .708 0" />
+          </svg>}
+        </button>
       </div>
     </header>
 
