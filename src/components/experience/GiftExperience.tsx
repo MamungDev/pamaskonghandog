@@ -155,6 +155,6 @@ export function GiftExperience({ recipient, preview }: { recipient: Recipient; p
       </div>
     </section>
     <footer className="pointer-events-none absolute inset-x-0 bottom-0 z-10 flex justify-center pb-4 text-[9px] tracking-[0.24em] text-[#f6f0e5]/30 sm:pb-6">MADE WITH A LITTLE EXTRA MAGIC · 2026</footer>
-    <audio ref={musicRef} src="/audio/winter-theme.mp3" loop preload="none" aria-hidden="true" />
+    <audio ref={musicRef} src="/audio/Tales-of-the-snowy-mountain.mp3" loop preload="none" aria-hidden="true" />
   </main>;
 }
