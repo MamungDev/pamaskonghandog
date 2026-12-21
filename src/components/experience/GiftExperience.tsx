@@ -74,8 +74,8 @@ export function GiftExperience({ recipient, preview }: { recipient: Recipient; p
     <div className="pointer-events-none absolute inset-0 opacity-30" style={{ backgroundImage: "radial-gradient(#e7c98b 0.7px, transparent 0.7px)", backgroundSize: "30px 30px", maskImage: "linear-gradient(to bottom, transparent, black 28%, black 80%, transparent)" }} />
     <header className="absolute inset-x-0 top-0 z-20 flex items-center justify-between px-6 py-6 sm:px-10 sm:py-8">
       <a className="font-display text-[11px] tracking-[0.32em] text-[#e7c98b] sm:text-xs" href="#home">W · I · T</a>
-      <div className="flex items-center gap-4"><span className="hidden text-[10px] tracking-[0.2em] text-[#f6f0e5]/45 sm:inline">A CHRISTMAS SURPRISE</span>
-        <button onClick={() => void toggleSound()} className="rounded-full border border-[#e7c98b]/25 px-3 py-2 text-[10px] tracking-[0.16em] text-[#f6f0e5]/70 transition hover:border-[#e7c98b]/70 hover:text-[#f6f0e5]" aria-pressed={soundOn} aria-label={soundOn ? "Turn music off" : "Turn music on"}>{soundOn ? "MUSIC ON" : "MUSIC OFF"}</button>
+      <div className="flex items-center gap-4">
+        <button onClick={() => void toggleSound()} className="rounded-full border border-[#e7c98b]/25 px-3 py-2 text-[10px] tracking-[0.16em] text-[#f6f0e5]/70 transition hover:border-[#e7c98b]/70 hover:text-[#f6f0e5]" aria-pressed={soundOn} aria-label={soundOn ? "Turn music off" : "Turn music on"}>{soundOn ? "Photo 1" : "Photo 2"}</button>
       </div>
     </header>
 
