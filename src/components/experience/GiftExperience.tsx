@@ -1,7 +1,7 @@
 "use client";
 
 import dynamic from "next/dynamic";
-import { useCallback, useEffect, useMemo, useState } from "react";
+import { useCallback, useEffect, useRef, useState } from "react";
 import type { Recipient } from "@/lib/recipients";
 import { UNLOCK_AT } from "@/lib/unlock";
 import { useExperienceState } from "./useExperienceState";
@@ -21,27 +21,6 @@ function formatCountdown(milliseconds: number) {
   return { days, hours, minutes, seconds: remaining };
 }
 
-function Chime() {
-  const context = useMemo(() => ({ current: null as AudioContext | null }), []);
-  const play = useCallback(() => {
-    try {
-      context.current ??= new AudioContext();
-      const audio = context.current;
-      const now = audio.currentTime;
-      [523.25, 659.25, 783.99].forEach((frequency, index) => {
-        const oscillator = audio.createOscillator(); const gain = audio.createGain();
-        oscillator.type = "sine"; oscillator.frequency.value = frequency;
-        gain.gain.setValueAtTime(0.0001, now + index * 0.13);
-        gain.gain.exponentialRampToValueAtTime(0.075, now + index * 0.13 + 0.025);
-        gain.gain.exponentialRampToValueAtTime(0.0001, now + index * 0.13 + 0.72);
-        oscillator.connect(gain); gain.connect(audio.destination);
-        oscillator.start(now + index * 0.13); oscillator.stop(now + index * 0.13 + 0.75);
-      });
-    } catch { /* Sound is an optional enhancement; the experience remains usable without audio. */ }
-  }, [context]);
-  return play;
-}
-
 function Countdown({ now }: { now: number }) {
   const { days, hours, minutes, seconds } = formatCountdown(UNLOCK_AT - now);
   const values = [[days, "DAYS"], [hours, "HRS"], [minutes, "MIN"], [seconds, "SEC"]] as const;
@@ -57,7 +36,7 @@ function SceneFallback() {
 export function GiftExperience({ recipient, preview }: { recipient: Recipient; preview: boolean }) {
   const { phase, setPhase, now, unlocked, letter, error, fetchLetter } = useExperienceState(preview);
   const [soundOn, setSoundOn] = useState(false);
-  const playChime = Chime();
+  const musicRef = useRef<HTMLAudioElement>(null);
   const [reducedMotion, setReducedMotion] = useState(false);
 
   useEffect(() => {
@@ -65,23 +44,38 @@ export function GiftExperience({ recipient, preview }: { recipient: Recipient; p
   }, []);
 
   const envelopeReady = useCallback(() => setPhase("envelope"), [setPhase]);
+  const toggleSound = useCallback(async () => {
+    const music = musicRef.current;
+    if (!music) return;
+    if (soundOn) {
+      music.pause();
+      music.currentTime = 0;
+      setSoundOn(false);
+      return;
+    }
+    try {
+      music.volume = 0.32;
+      await music.play();
+      setSoundOn(true);
+    } catch {
+      setSoundOn(false);
+    }
+  }, [soundOn]);
   const openGift = useCallback(() => {
     if (!unlocked || phase !== "sealed") return;
-    if (soundOn) playChime();
     setPhase("opening");
-  }, [phase, playChime, setPhase, soundOn, unlocked]);
+  }, [phase, setPhase, unlocked]);
   const revealLetter = useCallback(() => {
     if (!unlocked || phase !== "envelope") return;
-    if (soundOn) playChime();
     void fetchLetter(recipient.slug);
-  }, [fetchLetter, phase, playChime, recipient.slug, setPhase, soundOn, unlocked]);
+  }, [fetchLetter, phase, recipient.slug, unlocked]);
 
   return <main className="relative isolate min-h-[100svh] overflow-hidden bg-[radial-gradient(ellipse_at_48%_44%,#285143_0%,#173b32_44%,#0c261f_100%)]">
     <div className="pointer-events-none absolute inset-0 opacity-30" style={{ backgroundImage: "radial-gradient(#e7c98b 0.7px, transparent 0.7px)", backgroundSize: "30px 30px", maskImage: "linear-gradient(to bottom, transparent, black 28%, black 80%, transparent)" }} />
     <header className="absolute inset-x-0 top-0 z-20 flex items-center justify-between px-6 py-6 sm:px-10 sm:py-8">
       <a className="font-display text-[11px] tracking-[0.32em] text-[#e7c98b] sm:text-xs" href="#home">W · I · T</a>
       <div className="flex items-center gap-4"><span className="hidden text-[10px] tracking-[0.2em] text-[#f6f0e5]/45 sm:inline">A CHRISTMAS SURPRISE</span>
-        <button onClick={() => setSoundOn((value) => !value)} className="rounded-full border border-[#e7c98b]/25 px-3 py-2 text-[10px] tracking-[0.16em] text-[#f6f0e5]/70 transition hover:border-[#e7c98b]/70 hover:text-[#f6f0e5]" aria-pressed={soundOn} aria-label={soundOn ? "Turn sound off" : "Turn sound on"}>{soundOn ? "SOUND ON" : "SOUND OFF"}</button>
+        <button onClick={() => void toggleSound()} className="rounded-full border border-[#e7c98b]/25 px-3 py-2 text-[10px] tracking-[0.16em] text-[#f6f0e5]/70 transition hover:border-[#e7c98b]/70 hover:text-[#f6f0e5]" aria-pressed={soundOn} aria-label={soundOn ? "Turn music off" : "Turn music on"}>{soundOn ? "MUSIC ON" : "MUSIC OFF"}</button>
       </div>
     </header>
 
@@ -117,5 +111,6 @@ export function GiftExperience({ recipient, preview }: { recipient: Recipient; p
       </div>
     </section>
     <footer className="pointer-events-none absolute inset-x-0 bottom-0 z-10 flex justify-center pb-4 text-[9px] tracking-[0.24em] text-[#f6f0e5]/30 sm:pb-6">MADE WITH A LITTLE EXTRA MAGIC · 2026</footer>
+    <audio ref={musicRef} src="/audio/winter-theme.mp3" loop preload="none" aria-hidden="true" />
   </main>;
 }
