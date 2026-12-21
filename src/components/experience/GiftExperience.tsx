@@ -46,7 +46,7 @@ export function GiftExperience({ recipient, preview }: { recipient: Recipient; p
   }, []);
 
   const envelopeReady = useCallback(() => setPhase("envelope"), [setPhase]);
-  const playMusic = useCallback(async () => {
+  const playMusic = useCallback(async (userInitiated = false) => {
     const music = musicRef.current;
     if (!music) return;
     const request = ++playRequest.current;
@@ -55,7 +55,7 @@ export function GiftExperience({ recipient, preview }: { recipient: Recipient; p
       await music.play();
       if (request === playRequest.current) setSoundOn(true);
     } catch {
-      if (request === playRequest.current) setSoundOn(false);
+      if (request === playRequest.current && userInitiated) setSoundOn(false);
     }
   }, []);
 
@@ -94,7 +94,7 @@ export function GiftExperience({ recipient, preview }: { recipient: Recipient; p
       return;
     }
     userMuted.current = false;
-    await playMusic();
+    await playMusic(true);
   }, [playMusic, soundOn]);
   const openGift = useCallback(() => {
     if (!unlocked || phase !== "sealed") return;
