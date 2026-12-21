@@ -63,6 +63,25 @@ export function GiftExperience({ recipient, preview }: { recipient: Recipient; p
     void playMusic();
   }, [playMusic]);
 
+  useEffect(() => {
+    const resumeMusic = () => {
+      const music = musicRef.current;
+      if (userMuted.current || !music?.paused) return;
+      void playMusic();
+    };
+    const resumeWhenVisible = () => {
+      if (document.visibilityState === "visible") resumeMusic();
+    };
+    window.addEventListener("pointerdown", resumeMusic, true);
+    window.addEventListener("keydown", resumeMusic);
+    document.addEventListener("visibilitychange", resumeWhenVisible);
+    return () => {
+      window.removeEventListener("pointerdown", resumeMusic, true);
+      window.removeEventListener("keydown", resumeMusic);
+      document.removeEventListener("visibilitychange", resumeWhenVisible);
+    };
+  }, [playMusic]);
+
   const toggleSound = useCallback(async () => {
     const music = musicRef.current;
     if (!music) return;
