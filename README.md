@@ -26,7 +26,7 @@ Add a record to `src/lib/recipients.ts`. The `greeting` and other display fields
 
 The procedural scene uses independent groups for the gift, lid, ribbon, envelope flap, and letter so each can later be replaced by GLB assets.
 
-The optional **Music On/Off** control plays the looping track at `public/audio/winter-theme.mp3`. Playback begins only after the visitor enables music.
+The optional music control plays the looping track at `public/audio/winter-theme.mp3` and attempts playback on page load. Browsers that block audible autoplay start it on the visitor's first gift interaction unless they muted it.
 
 ## Checks
 

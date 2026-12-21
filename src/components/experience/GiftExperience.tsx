@@ -35,8 +35,10 @@ function SceneFallback() {
 
 export function GiftExperience({ recipient, preview }: { recipient: Recipient; preview: boolean }) {
   const { phase, setPhase, now, unlocked, letter, error, fetchLetter } = useExperienceState(preview);
-  const [soundOn, setSoundOn] = useState(false);
+  const [soundOn, setSoundOn] = useState(true);
   const musicRef = useRef<HTMLAudioElement>(null);
+  const playRequest = useRef(0);
+  const userMuted = useRef(false);
   const [reducedMotion, setReducedMotion] = useState(false);
 
   useEffect(() => {
@@ -44,27 +46,42 @@ export function GiftExperience({ recipient, preview }: { recipient: Recipient; p
   }, []);
 
   const envelopeReady = useCallback(() => setPhase("envelope"), [setPhase]);
+  const playMusic = useCallback(async () => {
+    const music = musicRef.current;
+    if (!music) return;
+    const request = ++playRequest.current;
+    try {
+      music.volume = 0.32;
+      await music.play();
+      if (request === playRequest.current) setSoundOn(true);
+    } catch {
+      if (request === playRequest.current) setSoundOn(false);
+    }
+  }, []);
+
+  useEffect(() => {
+    void playMusic();
+  }, [playMusic]);
+
   const toggleSound = useCallback(async () => {
     const music = musicRef.current;
     if (!music) return;
     if (soundOn) {
+      userMuted.current = true;
+      playRequest.current += 1;
       music.pause();
       music.currentTime = 0;
       setSoundOn(false);
       return;
     }
-    try {
-      music.volume = 0.32;
-      await music.play();
-      setSoundOn(true);
-    } catch {
-      setSoundOn(false);
-    }
-  }, [soundOn]);
+    userMuted.current = false;
+    await playMusic();
+  }, [playMusic, soundOn]);
   const openGift = useCallback(() => {
     if (!unlocked || phase !== "sealed") return;
+    if (!soundOn && !userMuted.current) void playMusic();
     setPhase("opening");
-  }, [phase, setPhase, unlocked]);
+  }, [phase, playMusic, setPhase, soundOn, unlocked]);
   const revealLetter = useCallback(() => {
     if (!unlocked || phase !== "envelope") return;
     void fetchLetter(recipient.slug);
