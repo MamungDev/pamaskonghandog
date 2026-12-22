@@ -1,12 +1,12 @@
 "use client";
 
-import { useLayoutEffect, useMemo, useRef } from "react";
+import { Suspense, useLayoutEffect, useMemo, useRef } from "react";
 import { Canvas, useThree } from "@react-three/fiber";
 import { Environment, Float, Html, Lightformer, Sparkles, Stars } from "@react-three/drei";
 import { gsap } from "gsap";
 import type { Group } from "three";
 import type { ExperiencePhase } from "./useExperienceState";
-import { BoxBase, BoxLid, Envelope, EnvelopeFlap, GiftRibbon, Letter } from "./GiftParts";
+import { Envelope, EnvelopeFlap, GiftModel, Letter } from "./GiftParts";
 
 function FirTree({ position, scale = 1 }: { position: [number, number, number]; scale?: number }) {
   return <group position={position} scale={scale}>
@@ -61,18 +61,17 @@ function GoldenBurst({ phase }: { phase: ExperiencePhase }) {
 }
 
 function SceneContents({ phase, onEnvelopeReady, recipientName }: { phase: ExperiencePhase; onEnvelopeReady: () => void; recipientName: string }) {
-  const base = useRef<Group>(null);
-  const lid = useRef<Group>(null);
-  const ribbon = useRef<Group>(null);
+  const gift = useRef<Group>(null);
   const envelope = useRef<Group>(null);
   const flap = useRef<Group>(null);
   const letter = useRef<Group>(null);
 
   useLayoutEffect(() => {
-    if (!base.current || !lid.current || !ribbon.current || !envelope.current) return;
+    if (!gift.current || !envelope.current) return;
     if (phase === "sealed") {
-      gsap.set(base.current.position, { y: 0 }); gsap.set(lid.current.rotation, { x: 0 });
-      gsap.set(ribbon.current.scale, { x: 1, y: 1, z: 1 }); gsap.set(ribbon.current.rotation, { y: 0, x: 0 });
+      gsap.set(gift.current.position, { x: 0, y: 0.65, z: 0 });
+      gsap.set(gift.current.rotation, { x: 0, y: 0, z: 0 });
+      gsap.set(gift.current.scale, { x: 0.78, y: 0.62, z: 0.78 });
       gsap.set(envelope.current.position, { x: 0, y: 0.55, z: -0.1 }); gsap.set(envelope.current.scale, { x: 0.62, y: 0.62, z: 0.62 });
       if (flap.current) gsap.set(flap.current.rotation, { x: 0 });
       if (letter.current) gsap.set(letter.current.position, { y: 0.12, z: 0 });
@@ -80,14 +79,11 @@ function SceneContents({ phase, onEnvelopeReady, recipientName }: { phase: Exper
   }, [phase]);
 
   useLayoutEffect(() => {
-    if (phase !== "opening" || !lid.current || !ribbon.current || !envelope.current) return;
+    if (phase !== "opening" || !gift.current || !envelope.current) return;
     const timeline = gsap.timeline({ onComplete: onEnvelopeReady });
-    timeline.to(ribbon.current.rotation, { y: 0.36, x: 0.28, duration: 0.42, ease: "power2.in" }, 0)
-      .to(ribbon.current.scale, { x: 1.18, y: 0.12, z: 1.13, duration: 0.48, ease: "power2.in" }, 0.14)
-      .to(ribbon.current.position, { y: 0.08, duration: 0.48, ease: "power2.in" }, 0.14)
-      .to(lid.current.rotation, { x: -1.62, duration: 1.05, ease: "power3.inOut" }, 0.47)
-      .to(lid.current.position, { y: 0.42, z: -0.12, duration: 1.05, ease: "power3.inOut" }, 0.47)
-      .to(base.current?.position ?? {}, { y: 0.12, duration: 0.55, yoyo: true, repeat: 1, ease: "sine.inOut" }, 0.18)
+    timeline.to(gift.current.rotation, { x: 0.12, y: 0.42, z: -0.08, duration: 0.72, ease: "power2.in" }, 0)
+      .to(gift.current.scale, { x: 0.84, y: 0.3, z: 0.84, duration: 0.48, ease: "power2.in" }, 0.14)
+      .to(gift.current.scale, { x: 0.01, y: 0.01, z: 0.01, duration: 0.42, ease: "power2.in" }, 0.62)
       .to(envelope.current.position, { y: 1.75, z: 0.35, duration: 1.12, ease: "back.out(1.5)" }, 1.08)
       .to(envelope.current.scale, { x: 1, y: 1, z: 1, duration: 0.9, ease: "power2.out" }, 1.1)
       .to(envelope.current.rotation, { y: 0.18, x: -0.08, duration: 0.8, ease: "power2.out" }, 1.14);
@@ -113,10 +109,15 @@ function SceneContents({ phase, onEnvelopeReady, recipientName }: { phase: Exper
       <Lightformer form="rect" color="#e8c983" intensity={1.8} position={[0, 5, -3]} scale={[3.5, 1.3, 1]} />
     </Environment>
     <WinterStage />
-    <group ref={base}>
-      <BoxBase />
-      <BoxLid ref={lid} position={[0, 0, -0.78]} />
-      <GiftRibbon ref={ribbon} />
+    <group
+      ref={gift}
+      position={[0, 0.65, 0]}
+      scale={[0.78, 0.62, 0.78]}
+      visible={phase === "sealed" || phase === "opening"}
+    >
+      <Suspense fallback={null}>
+        <GiftModel />
+      </Suspense>
     </group>
     <group ref={envelope} position={[0, 0.55, -0.1]} scale={0.62} visible={phase !== "sealed" && phase !== "opening"}>
       <Envelope />
