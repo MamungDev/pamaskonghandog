@@ -133,7 +133,7 @@ export function GiftExperience({ recipient, preview }: { recipient: Recipient; p
         <div className="mt-9">
           {unlocked ? <button onClick={openGift} disabled={phase !== "sealed"} className="group relative inline-flex items-center gap-4 rounded-full border border-[#e7c98b]/60 bg-[#e7c98b] px-7 py-4 text-[11px] font-semibold tracking-[0.2em] text-[#163a32] shadow-[0_10px_40px_#0003] transition hover:-translate-y-0.5 hover:bg-[#f1dca7] disabled:cursor-default disabled:opacity-60">
             {phase === "sealed" ? "UNWRAP YOUR GIFT" : phase === "opening" ? "A LITTLE MAGIC…" : "GIFT UNWRAPPED"}<span aria-hidden className="text-base transition-transform group-hover:translate-x-1">→</span>
-          </button> : <div className="inline-flex flex-col items-center gap-4 lg:items-start"><p className="text-[10px] tracking-[0.22em] text-[#e7c98b]">YOUR LETTER OPENS IN</p><Countdown now={now} /><p className="text-xs text-[#f6f0e5]/50">{recipient.dateLabel} · 12:00 AM Taipei time</p></div>}
+          </button> : <div className="inline-flex flex-col items-center gap-4 lg:items-start"><p className="text-[10px] tracking-[0.22em] text-[#e7c98b]">YOUR LETTER OPENS IN</p><Countdown now={now} /><p className="text-xs text-[#f6f0e5]/50">{recipient.dateLabel} · 12:00 AM Manila time</p></div>}
           {preview && <p className="mt-3 text-[10px] tracking-[0.17em] text-[#e7c98b]/60">DEVELOPMENT PREVIEW</p>}
         </div>
 
