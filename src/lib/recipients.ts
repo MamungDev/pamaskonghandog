@@ -3,7 +3,7 @@ export type Recipient = { slug: string; name: string; greeting: string; dateLabe
 // Keep letters in this server-only module. Pages receive only public greeting data.
 const recipients: Record<string, Recipient & { letter: string }> = {
   robbie: {
-    slug: "robbie", name: "Robbie", greeting: "I hope you don't mind taking this a little too extra :3", dateLabel: "Christmas Day, 2026",
+    slug: "robbie", name: "Robbie", greeting: "I hope you don't mind taking this a little too extra", dateLabel: "Christmas Day, 2026",
     letter: "Dear Robbie,\n\nMay this Christmas bring you the kind of quiet joy that stays long after the lights come down. Thank you for being you, and for making the ordinary days feel a little brighter.\n\nWith all my love,\nYour Secret Santa",
   },
   friend: {

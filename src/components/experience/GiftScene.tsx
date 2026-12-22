@@ -2,7 +2,7 @@
 
 import { useLayoutEffect, useMemo, useRef } from "react";
 import { Canvas, useThree } from "@react-three/fiber";
-import { Float, Html, Sparkles, Stars } from "@react-three/drei";
+import { Environment, Float, Html, Lightformer, Sparkles, Stars } from "@react-three/drei";
 import { gsap } from "gsap";
 import type { Group } from "three";
 import type { ExperiencePhase } from "./useExperienceState";
@@ -107,6 +107,11 @@ function SceneContents({ phase, onEnvelopeReady, recipientName }: { phase: Exper
     <hemisphereLight args={["#d7e5ef", "#314135", 1.05]} />
     <spotLight castShadow position={[3.2, 6, 4]} intensity={105} angle={0.46} penumbra={0.85} shadow-mapSize-width={1024} shadow-mapSize-height={1024} />
     <pointLight position={[-3, 2.2, -2]} color="#d7ad5c" intensity={34} distance={8} />
+    <Environment resolution={128} environmentIntensity={0.65}>
+      <Lightformer form="rect" color="#fff3d3" intensity={3.5} position={[-3.5, 4.5, 4]} scale={[3.5, 2.5, 1]} />
+      <Lightformer form="rect" color="#fffaf0" intensity={2} position={[4, 2.5, 0]} scale={[1.1, 3, 1]} />
+      <Lightformer form="rect" color="#e8c983" intensity={1.8} position={[0, 5, -3]} scale={[3.5, 1.3, 1]} />
+    </Environment>
     <WinterStage />
     <group ref={base}>
       <BoxBase />
