@@ -153,7 +153,7 @@ export function GiftExperience({ recipient, preview }: { recipient: Recipient; p
         <WebGLBoundary fallback={<SceneFallback />}><GiftScene phase={phase} onEnvelopeReady={envelopeReady} recipientName={recipient.name} /></WebGLBoundary>
       </div>
     </section>
-    <footer className="pointer-events-none absolute inset-x-0 bottom-0 z-10 flex justify-center pb-4 text-[9px] tracking-[0.24em] text-[#f6f0e5]/30 sm:pb-6">Wishing u all the best!</footer>
+    <footer className="pointer-events-none absolute inset-x-0 bottom-0 z-10 flex justify-center pb-4 text-[9px] tracking-[0.24em] text-[#f6f0e5]/30 sm:pb-6">Unwrap the gift when its ready!</footer>
     <audio ref={musicRef} src="/audio/Tales-of-the-snowy-mountain.mp3" loop preload="none" aria-hidden="true" />
   </main>;
 }
