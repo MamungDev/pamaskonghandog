@@ -125,7 +125,7 @@ export function GiftExperience({ recipient, preview }: { recipient: Recipient; p
     <section id="home" className="relative mx-auto grid min-h-[100svh] max-w-[1440px] grid-cols-1 items-center px-6 pb-12 pt-24 sm:px-10 lg:grid-cols-[0.88fr_1.12fr] lg:px-16 lg:pb-8 lg:pt-20">
       <div className="relative z-10 order-2 mx-auto w-full max-w-[500px] pb-8 text-center lg:order-1 lg:mx-0 lg:pb-0 lg:text-left">
         <div className="mb-7 flex items-center justify-center gap-3 text-[10px] tracking-[0.32em] text-[#e7c98b] lg:justify-start"><span className="h-px w-8 bg-[#e7c98b]/60" /> Hello mæm</div>
-        <h1 className="font-display text-[clamp(3.7rem,8.2vw,7.8rem)] font-normal leading-[0.84] tracking-[-0.055em] text-[#f6f0e5]">Sorry, wait ka muna<br /><em className="font-normal text-[#e8cc91]">till christmas hehe</em></h1>
+        <h1 className="font-display text-[clamp(3.7rem,8.2vw,7.8rem)] font-normal leading-[0.84] tracking-[-0.055em] text-[#f6f0e5]">Happy Holidays!<br /><em className="font-normal text-[#e8cc91]">:3</em></h1>
         <div className="mx-auto my-8 h-px w-16 bg-[#e7c98b]/50 lg:mx-0" />
         <p className="font-display text-xl text-[#f6f0e5]/90 sm:text-2xl">For {recipient.name}</p>
         <p className="mx-auto mt-3 max-w-[360px] text-sm leading-7 text-[#d8dfd5]/70 lg:mx-0">{recipient.greeting}</p>
@@ -153,7 +153,7 @@ export function GiftExperience({ recipient, preview }: { recipient: Recipient; p
         <WebGLBoundary fallback={<SceneFallback />}><GiftScene phase={phase} onEnvelopeReady={envelopeReady} recipientName={recipient.name} /></WebGLBoundary>
       </div>
     </section>
-    <footer className="pointer-events-none absolute inset-x-0 bottom-0 z-10 flex justify-center pb-4 text-[9px] tracking-[0.24em] text-[#f6f0e5]/30 sm:pb-6">MADE WITH A LITTLE EXTRA MAGIC · 2026</footer>
+    <footer className="pointer-events-none absolute inset-x-0 bottom-0 z-10 flex justify-center pb-4 text-[9px] tracking-[0.24em] text-[#f6f0e5]/30 sm:pb-6">Wishing u all the best!</footer>
     <audio ref={musicRef} src="/audio/Tales-of-the-snowy-mountain.mp3" loop preload="none" aria-hidden="true" />
   </main>;
 }
