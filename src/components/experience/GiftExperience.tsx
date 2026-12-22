@@ -109,7 +109,6 @@ export function GiftExperience({ recipient, preview }: { recipient: Recipient; p
   return <main className="relative isolate min-h-[100svh] overflow-hidden bg-[radial-gradient(ellipse_at_48%_44%,#285143_0%,#173b32_44%,#0c261f_100%)]">
     <div className="pointer-events-none absolute inset-0 opacity-30" style={{ backgroundImage: "radial-gradient(#e7c98b 0.7px, transparent 0.7px)", backgroundSize: "30px 30px", maskImage: "linear-gradient(to bottom, transparent, black 28%, black 80%, transparent)" }} />
     <header className="absolute inset-x-0 top-0 z-20 flex items-center justify-between px-6 py-6 sm:px-10 sm:py-8">
-      <a className="font-display text-[11px] tracking-[0.32em] text-[#e7c98b] sm:text-xs" href="#home">W · I · T</a>
       <div className="flex items-center gap-4">
         <button onClick={() => void toggleSound()} className="rounded-full border border-[#e7c98b]/25 p-2.5 text-[#f6f0e5]/70 transition hover:border-[#e7c98b]/70 hover:text-[#f6f0e5]" aria-pressed={soundOn} aria-label={soundOn ? "Turn music off" : "Turn music on"}>
           {soundOn ? <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" viewBox="0 0 16 16" aria-hidden="true" focusable="false">
